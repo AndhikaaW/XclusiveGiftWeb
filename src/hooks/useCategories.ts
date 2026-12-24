@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { collection, query, where, orderBy, onSnapshot } from 'firebase/firestore'
+import { collection, query, orderBy, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase'
 
 export interface Category {
@@ -14,11 +14,9 @@ export function useCategories() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const q = query(
-      collection(db, 'categories'),
-      where('isActive', '==', true),
-      orderBy('nama', 'asc')
-    )
+    // Jangan pakai where(isActive == true): data kategori lama bisa tidak
+    // memiliki field isActive. Nilai tanpa field dianggap aktif kompatibel.
+    const q = query(collection(db, 'categories'), orderBy('nama', 'asc'))
 
     const unsub = onSnapshot(
       q,

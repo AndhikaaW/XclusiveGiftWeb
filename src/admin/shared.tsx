@@ -145,11 +145,6 @@ export function ShadcnAdminPage({ title, eyebrow, children }: { title: string; e
           <button type="button" className="admin-mobile-logout" onClick={() => { void handleLogout() }}>Keluar</button>
         </header>
         <main className="admin-main-content">{children}</main>
-        <nav className="admin-bottom-nav" aria-label="Navigasi utama">
-          <a href="/admin" aria-current={window.location.pathname === '/admin' ? 'page' : undefined}>Dashboard</a>
-          <a href="/admin/orders/drafts" aria-current={window.location.pathname.startsWith('/admin/orders') ? 'page' : undefined}>Pesanan</a>
-          <a href="/admin/products" aria-current={window.location.pathname === '/admin/products' ? 'page' : undefined}>Produk</a>
-        </nav>
       </SidebarInset>
     </SidebarProvider>
   )
