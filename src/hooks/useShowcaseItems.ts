@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { collection, query, orderBy, onSnapshot } from 'firebase/firestore'
+import { collection, query, where, orderBy, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase'
 
 export interface ShowcaseItem {
@@ -19,10 +19,9 @@ export function useShowcaseItems() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    // Hanya orderBy saja — tanpa where() agar tidak butuh composite index.
-    // Filter isActive dilakukan di sisi client setelah data diterima.
     const q = query(
       collection(db, 'showcase_items'),
+      where('isActive', '==', true),
       orderBy('order', 'asc')
     )
 
@@ -31,7 +30,7 @@ export function useShowcaseItems() {
       (snap) => {
         const data: ShowcaseItem[] = snap.docs
           .map((d) => ({ id: d.id, ...(d.data() as Omit<ShowcaseItem, 'id'>) }))
-          .filter((item) => item.isActive === true) // filter client-side
+          .filter((item) => item.isActive === true)
         setItems(data)
         setLoading(false)
         setError(null)
