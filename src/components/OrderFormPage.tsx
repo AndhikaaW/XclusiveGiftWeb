@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
+import { useEffect, useState } from 'react'
+import { addDoc, collection, doc, getDoc } from 'firebase/firestore'
 import { db } from '../firebase'
 import { useCategories } from '../hooks/useCategories'
 import { fileToResizedBase64 } from '../admin/shared'
@@ -11,12 +11,15 @@ export default function OrderFormPage() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [successOpen, setSuccessOpen] = useState(false)
+  const [adminContacts, setAdminContacts] = useState<string[]>([])
   const [previewPhoto, setPreviewPhoto] = useState<string | null>(null)
   const update = (key: keyof typeof form, value: string) => setForm((prev) => ({ ...prev, [key]: value }))
+  useEffect(() => { void getDoc(doc(db, 'app_settings', 'social_links')).then((snap) => { const data = snap.data() ?? {}; setAdminContacts([data.admin1, data.admin2].filter((value): value is string => typeof value === 'string' && value.trim().length > 0)) }).catch(() => undefined) }, [])
   const submit = async (event: React.FormEvent) => {
     event.preventDefault(); setBusy(true); setMessage('')
     try {
-      await addDoc(collection(db, 'draft_orders'), { ...form, budget: Number(form.budget.replace(/\D/g, '')), quantity: Number(form.quantity), referencePhotos: photos, status: 'draft', assignedFlorist: null, reservedInventory: {}, createdAt: serverTimestamp(), submittedAt: null, createdBy: 'website' })
+      const now = new Date().toISOString()
+      await addDoc(collection(db, 'draft_orders'), { ...form, budget: Number(form.budget.replace(/\D/g, '')), quantity: Number(form.quantity), referencePhotos: photos, status: 'draft', assignedFlorist: null, reservedInventory: {}, createdAt: now, updatedAt: now, submittedAt: null, createdBy: 'website' })
       setMessage('')
       setSuccessOpen(true)
       setForm({ customerName: '', whatsappNumber: '', buketType: '', budget: '', quantity: '1', warnaWrap: '', deliveryType: 'ambil', scheduledDate: '', scheduledTime: '', specialNote: '' }); setPhotos([])
@@ -43,6 +46,8 @@ export default function OrderFormPage() {
         <div className="order-success-icon" aria-hidden="true">✓</div>
         <h2 id="order-success-title">Pesanan berhasil dikirim</h2>
         <p>Terima kasih. Pengajuan pesanan Anda sudah kami terima. Tim Xclusive Gift akan segera menghubungi Anda.</p>
+        <p className="order-contact-note">Untuk konfirmasi lebih lanjut, hubungi Admin 1 atau Admin 2.</p>
+        {adminContacts.length > 0 && <div className="order-contact-links">{adminContacts.map((contact, index) => <a key={contact} href={contact} target="_blank" rel="noreferrer">Admin {index + 1} WhatsApp</a>)}</div>}
         <button type="button" onClick={() => { setSuccessOpen(false); window.location.href = '/' }}>Selesai</button>
       </div>
     </div>}

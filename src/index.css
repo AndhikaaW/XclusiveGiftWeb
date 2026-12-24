@@ -358,6 +358,9 @@ a, button { cursor: pointer; }
 .order-success-icon { width: 58px; height: 58px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; background: #dff4ef; color: #2f9893; font-size: 34px; font-weight: 800; }
 .order-success-dialog h2 { margin: 0 0 8px; color: #164e4e; font-size: 20px; }
 .order-success-dialog p { margin: 0 0 20px; color: #537474; line-height: 1.5; font-size: 13px; }
+.order-contact-note { padding: 9px; border-radius: 8px; background: #edf8f6; color: #357c78 !important; font-size: 12px !important; }
+.order-contact-links { display: grid; gap: 7px; margin: -10px 0 18px; }
+.order-contact-links a { display: block; padding: 9px; border-radius: 8px; background: #429d94; color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
 .order-success-dialog button { width: 100%; min-height: 42px; border: 0; border-radius: 9px; background: #429d94; color: #fff; font-weight: 700; }
 @keyframes order-success-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 .order-photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -3px; }
