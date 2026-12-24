@@ -351,6 +351,7 @@ a, button { cursor: pointer; }
 .order-note { margin: 0; padding: 10px; border: 1px solid #9ed8d2; border-radius: 8px; font-size: 11px; color: #378d87; }
 .order-radio { display: flex !important; grid-template-columns: 20px 1fr; align-items: center; gap: 8px !important; }
 .order-radio input { width: 16px; min-height: 16px; }
+.order-delivery-note { margin: 4px 0 0; padding: 9px 10px; border-radius: 8px; background: #e5f2ff; color: #2384d1; font-size: 11px; }
 .order-form button { min-height: 40px; border: 0; border-radius: 7px; background: #429d94; color: white; font-weight: 700; }
 .order-message { padding: 10px; border-radius: 8px; background: #e3f2ef; }
 .order-success-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(10, 45, 45, .55); }
