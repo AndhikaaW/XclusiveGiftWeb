@@ -5,6 +5,8 @@ import { db } from '../firebase'
 export interface Category {
   id: string
   nama: string
+  order?: number
+  isActive?: boolean
 }
 
 export function useCategories() {
@@ -20,10 +22,15 @@ export function useCategories() {
     const unsub = onSnapshot(
       q,
       (snap) => {
-        const data: Category[] = snap.docs.map((d) => ({
-          id: d.id,
-          nama: (d.data().nama as string) ?? '',
-        }))
+        const data: Category[] = snap.docs
+          .map((d) => ({
+            id: d.id,
+            nama: (d.data().nama as string) ?? '',
+            order: typeof d.data().order === 'number' ? (d.data().order as number) : undefined,
+            isActive: d.data().isActive !== false,
+          }))
+          .filter((cat) => cat.nama && cat.isActive !== false)
+          .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.nama.localeCompare(b.nama))
         setCategories(data)
         setLoading(false)
       },

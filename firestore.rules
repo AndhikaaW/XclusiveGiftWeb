@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// Firestore Security Rules — CMS Admin Xclusive Gift
+// CATATAN: file ini belum ter-deploy dari repo ini. Deploy dengan:
+//   firebase deploy --only firestore:rules
+// (perlu Firebase CLI login ke project xclusive-gift). Sesuaikan role di
+// dokumen users/{uid} (owner / admin / florist / staff) sebelum mengandalkan
+// aturan berbasis role; akun tanpa dokumen users diperlakukan sebagai admin
+// agar admin lama tidak terkunci.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveStaff() {
+      return signedIn()
+        && (!exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            || (userData().get('isActive', true) != false
+                && !userData().get('role', '').lower() in ['public', 'customer', 'pelanggan']));
+    }
+
+    // Katalog publik (landing): hanya yang aktif.
+    match /categories/{categoryId} {
+      allow read: if isActiveStaff() || resource.data.get('isActive', true) == true;
+      allow create, update, delete: if isActiveStaff();
+    }
+
+    match /showcase_items/{itemId} {
+      allow read: if isActiveStaff() || resource.data.get('isActive', false) == true;
+      allow create, update, delete: if isActiveStaff();
+    }
+
+    match /app_settings/social_links {
+      allow read: if true;
+      allow write: if isActiveStaff();
+    }
+
+    // Data operasional: khusus pengguna login (staff CMS).
+    match /{collection}/{documentId} {
+      allow read, write: if collection in [
+        'products', 'florists', 'inventory', 'materials',
+        'stock_movements', 'orders', 'audit_logs'
+      ] && isActiveStaff();
+    }
+
+    // Draft pesanan: CMS dapat membaca/mengubah/menghapus;
+    // publik (form pelanggan aplikasi Flutter) hanya boleh membuat draft baru.
+    match /draft_orders/{draftId} {
+      allow read: if isActiveStaff();
+      allow create: if isActiveStaff()
+        || (request.resource.data.status == 'draft'
+            && request.resource.data.keys().hasAll([
+              'customerName', 'whatsappNumber', 'buketType', 'budget',
+              'quantity', 'warnaWrap', 'deliveryType', 'scheduledDate', 'scheduledTime'
+            ]));
+      allow update, delete: if isActiveStaff();
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId || isActiveStaff();
+      allow write: if isActiveStaff();
+    }
+
+    // Default deny.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

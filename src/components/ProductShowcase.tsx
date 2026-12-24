@@ -12,11 +12,11 @@ export default function ProductShowcase() {
     : items
 
   return (
-    <section id="showcase" className="bg-white py-16 px-6">
-      <div className="mx-auto max-w-5xl">
+    <section id="showcase" className="bg-white px-6 py-20 md:py-24">
+      <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="mb-12 text-center">
-          <h2 className="text-3xl font-bold text-brand-800">
+          <h2 className="text-4xl font-semibold text-brand-800 md:text-5xl">
             Koleksi <span className="text-gold-500">Produk</span>
           </h2>
           <div className="mx-auto mt-3 mb-4 flex items-center justify-center gap-3">
@@ -99,7 +99,7 @@ export default function ProductShowcase() {
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="group overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm transition hover:shadow-lg hover:-translate-y-1"
+              className="product-card group overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               {/* Gambar */}
               {item.imageBase64 ? (
@@ -107,7 +107,10 @@ export default function ProductShowcase() {
                   <img
                     src={`data:image/jpeg;base64,${item.imageBase64}`}
                     alt={item.title}
-                    className="h-56 w-full object-cover transition duration-300 group-hover:scale-105"
+                   width="640"
+                   height="448"
+                   loading="lazy"
+                   className="aspect-[10/7] h-auto w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
               ) : (

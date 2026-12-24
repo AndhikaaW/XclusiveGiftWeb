@@ -58,7 +58,7 @@ export default function SocialLinks() {
   if (!hasAny) return null
 
   return (
-    <section className="bg-brand-50/60 border-y border-brand-100 py-10 px-6">
+    <section id="contact" className="border-y border-brand-100 bg-brand-50/60 px-6 py-12">
       <div className="mx-auto max-w-3xl">
         {/* Heading compact */}
         <div className="mb-6 text-center">
@@ -71,7 +71,7 @@ export default function SocialLinks() {
         </div>
 
         {/* Cards horizontal */}
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="grid grid-cols-2 justify-center gap-3 md:flex md:flex-wrap md:gap-4">
           {links.shopee && (
             <LinkCard
               href={links.shopee}

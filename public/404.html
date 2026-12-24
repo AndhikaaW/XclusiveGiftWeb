@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      // SPA fallback untuk GitHub Pages: simpan path tujuan lalu kembali ke root.
+      // App.tsx memulihkan path lewat sessionStorage sebelum render.
+      sessionStorage.setItem('spa:redirect', window.location.pathname + window.location.search + window.location.hash);
+      window.location.replace('/');
+    </script>
+  </head>
+  <body>Memuat...</body>
+</html>
