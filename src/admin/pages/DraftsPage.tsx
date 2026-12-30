@@ -227,8 +227,8 @@ export default function DraftsPage({ user }: { user?: User }) {
     `${i.customerName} ${i.whatsappNumber} ${i.buketType} ${i.warnaWrap} ${i.specialNote}`.toLowerCase().includes(search.toLowerCase()))
   const sortedFiltered = [...filtered].sort((a, b) => {
     switch (sortBy) {
-      case 'jadwal-asc': return `${b.scheduledDate} ${b.scheduledTime}`.localeCompare(`${a.scheduledDate} ${a.scheduledTime}`)
-      case 'jadwal-desc': return `${a.scheduledDate} ${a.scheduledTime}`.localeCompare(`${b.scheduledDate} ${b.scheduledTime}`)
+      case 'jadwal-asc': return `${a.scheduledDate} ${a.scheduledTime}`.localeCompare(`${b.scheduledDate} ${b.scheduledTime}`)
+      case 'jadwal-desc': return `${b.scheduledDate} ${b.scheduledTime}`.localeCompare(`${a.scheduledDate} ${a.scheduledTime}`)
       case 'budget-desc': return b.budget - a.budget
       case 'budget-asc': return a.budget - b.budget
       case 'nama-asc': return a.customerName.localeCompare(b.customerName)

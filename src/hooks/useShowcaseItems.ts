@@ -11,6 +11,7 @@ export interface ShowcaseItem {
   order: number
   isActive: boolean
   createdAt: string
+  sourceUrl?: string
 }
 
 export function useShowcaseItems() {

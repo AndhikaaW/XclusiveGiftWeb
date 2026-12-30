@@ -17,9 +17,21 @@ interface ShowcaseItem {
   category: string
   order: number
   isActive: boolean
+  sourceUrl: string
 }
 
-const emptyForm = { title: '', description: '', category: '', order: '', isActive: true, imageBase64: '' }
+const emptyForm = { title: '', description: '', category: '', order: '', isActive: true, imageBase64: '', sourceUrl: '' }
+
+function validateSourceUrl(value: string): string | null {
+  if (!value.trim()) return null
+  try {
+    const url = new URL(value.trim())
+    if (url.protocol !== 'https:') return 'Link harus menggunakan HTTPS.'
+    const host = url.hostname.toLowerCase()
+    if (!['instagram.com', 'www.instagram.com', 'tiktok.com', 'www.tiktok.com'].includes(host)) return 'Link hanya boleh dari Instagram atau TikTok.'
+    return null
+  } catch { return 'Link Instagram/TikTok tidak valid.' }
+}
 
 export default function ShowcasePage({ user }: { user?: User }) {
   const [items, setItems] = useState<ShowcaseItem[]>([])
@@ -49,6 +61,7 @@ export default function ShowcasePage({ user }: { user?: User }) {
           category: String(item.data().category ?? ''),
           order: typeof item.data().order === 'number' ? item.data().order : Number(item.data().order ?? 0) || 0,
           isActive: item.data().isActive === true,
+          sourceUrl: String(item.data().sourceUrl ?? ''),
         }))
         mapped.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
         setItems(mapped)
@@ -84,6 +97,7 @@ export default function ShowcasePage({ user }: { user?: User }) {
     setForm({
       title: item.title, description: item.description, category: item.category,
       order: String(item.order), isActive: item.isActive, imageBase64: item.imageBase64,
+      sourceUrl: item.sourceUrl,
     })
     setError('')
     setFormOpen(true)
@@ -107,6 +121,9 @@ export default function ShowcasePage({ user }: { user?: User }) {
     event.preventDefault()
     const title = form.title.trim()
     if (!title) return setError('Judul item wajib diisi.')
+    const sourceUrl = form.sourceUrl.trim()
+    const sourceError = validateSourceUrl(sourceUrl)
+    if (sourceError) return setError(sourceError)
     const orderValue = form.order.trim() === '' ? nextOrder : Number(form.order)
     if (!Number.isInteger(orderValue) || orderValue < 0) return setError('Urutan harus berupa angka bulat 0 atau lebih.')
     setSaving(true)
@@ -118,6 +135,7 @@ export default function ShowcasePage({ user }: { user?: User }) {
         order: orderValue,
         isActive: form.isActive,
         imageBase64: form.imageBase64.replace(/^data:image\/\w+;base64,/, ''),
+        sourceUrl,
         updatedAt: new Date().toISOString(),
       }
       if (editing) {
@@ -217,7 +235,8 @@ export default function ShowcasePage({ user }: { user?: User }) {
             <label>Kategori
               <Combobox className="w-full" allowCustom options={categoryOptions.map((c) => ({ value: c, label: c }))} value={form.category} onValueChange={(v) => setForm({ ...form, category: v })} placeholder="Pilih atau tulis kategori" searchPlaceholder="Cari atau tulis kategori..." />
             </label>
-            <label className="admin-span-2">Deskripsi<textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
+             <label className="admin-span-2">Deskripsi<textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
+             <label className="admin-span-2">Link Instagram/TikTok (opsional)<input type="url" value={form.sourceUrl} onChange={(e) => setForm({ ...form, sourceUrl: e.target.value })} placeholder="https://www.instagram.com/p/..." /></label>
             <label>Urutan tampil<input inputMode="numeric" value={form.order} onChange={(e) => setForm({ ...form, order: e.target.value.replace(/\D/g, '') })} placeholder={String(nextOrder)} /></label>
             <label className="admin-check"><input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /> Aktif (tampil di landing page)</label>
             <label className="admin-span-2">Gambar

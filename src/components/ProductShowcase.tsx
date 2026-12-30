@@ -97,8 +97,12 @@ export default function ProductShowcase() {
         {/* Grid produk */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredItems.map((item) => (
-            <div
+            <a
               key={item.id}
+              href={item.sourceUrl || undefined}
+              target={item.sourceUrl ? '_blank' : undefined}
+              rel={item.sourceUrl ? 'noopener noreferrer' : undefined}
+              aria-label={item.sourceUrl ? `Buka ${item.title} di media sosial` : undefined}
               className="product-card group overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               {/* Gambar */}
@@ -136,7 +140,7 @@ export default function ProductShowcase() {
                   </p>
                 )}
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
