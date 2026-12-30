@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { User } from 'firebase/auth'
 import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, limit, onSnapshot, orderBy, query, startAfter, serverTimestamp, updateDoc, type QueryDocumentSnapshot } from 'firebase/firestore'
 import { db } from '../../firebase'
-import { IconActionButton, ShadcnAdminPage, formatDateValue, formatRupiah, logAudit, parseDateValue } from '../shared'
+import { IconActionButton, ShadcnAdminPage, formatDateTimeValue, formatRupiah, logAudit, parseDateValue } from '../shared'
 import { Eye, ReceiptText, Trash2 } from 'lucide-react'
 import { deductReserved } from '../inventoryOps'
 import { Button } from '@/components/ui/button'
@@ -277,7 +277,7 @@ export default function TransactionsPage({ user }: { user?: User }) {
                       <td data-label="Pelanggan"><strong>{item.namaPelanggan}</strong></td>
                       <td data-label="Status"><span className="admin-status">{item.status || 'selesai'}</span></td>
                       <td data-label="Referensi">{item.referenceNumber || '-'}</td>
-                      <td data-label="Tanggal">{formatDateValue(item.createdAt)}</td>
+                       <td data-label="Tanggal">{formatDateTimeValue(item.createdAt)}</td>
                       <td data-label="Florist">{item.floristNames || 'Tanpa florist'}</td>
                       <td data-label="Total">{formatRupiah(item.budget || item.totalHarga)}</td>
                       <td data-label="Aksi"><div className="admin-table-actions">
@@ -334,7 +334,7 @@ export default function TransactionsPage({ user }: { user?: User }) {
           {detail && (
             <>
               <dl className="admin-detail-list">
-                <div><dt>Tanggal</dt><dd>{formatDateValue(detail.createdAt)}</dd></div>
+                 <div><dt>Tanggal</dt><dd>{formatDateTimeValue(detail.createdAt)}</dd></div>
                 <div><dt>Pelanggan</dt><dd>{detail.namaPelanggan}</dd></div>
                 <div><dt>Budget</dt><dd>{formatRupiah(detail.budget)}</dd></div>
                 <div><dt>Total harga produk</dt><dd>{formatRupiah(detail.totalHarga)}</dd></div>

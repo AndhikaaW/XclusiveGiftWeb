@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { User } from 'firebase/auth'
 import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestore'
 import { db } from '../../firebase'
-import { IconActionButton, ShadcnAdminPage, formatDateValue, parseDateValue } from '../shared'
+import { IconActionButton, ShadcnAdminPage, formatDateTimeValue, parseDateValue } from '../shared'
 import { Minus, Plus, SlidersHorizontal } from 'lucide-react'
 import { adjustStock, type StockAdjustMode } from '../inventoryOps'
 import { Button } from '@/components/ui/button'
@@ -200,7 +200,7 @@ export default function StockPage({ user }: { user?: User }) {
                       <td data-label="Perubahan">{movement.quantity > 0 ? `+${movement.quantity}` : movement.quantity}</td>
                       <td data-label="Stok">{movement.quantityBefore} {'->'} {movement.quantityAfter}</td>
                       <td data-label="Alasan">{movement.reason || '-'}</td>
-                      <td data-label="Waktu">{formatDateValue(movement.createdAt)}{movement.createdBy ? ` · ${movement.createdBy}` : ''}</td>
+                      <td data-label="Waktu">{formatDateTimeValue(movement.createdAt)}{movement.createdBy ? ` · ${movement.createdBy}` : ''}</td>
                     </tr>
                   ))}
                 </tbody>

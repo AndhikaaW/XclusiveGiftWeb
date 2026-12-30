@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Timestamp, collection, getDocs, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../../firebase'
-import { ShadcnAdminPage, formatDateValue, formatRupiah, parseDateValue } from '../shared'
+import { ShadcnAdminPage, formatDateValue, formatScheduledDateTime, formatRupiah, parseDateValue } from '../shared'
 import { Button } from '@/components/ui/button'
 import * as XLSX from 'xlsx'
 
@@ -249,7 +249,7 @@ export function DraftRecapPage() {
   const exportExcel = () => {
     downloadExcel(`rekap-draft-${monthKey}.xlsx`, 'Rekap Draft', [
       ['Referensi', 'Tanggal Jadwal', 'Jam', 'Pelanggan', 'Jenis Buket', 'Budget', 'Jumlah', 'Pengiriman', 'Status'],
-      ...monthItems.map((i) => [i.id.slice(0, 8).toUpperCase(), i.scheduledDate, i.scheduledTime, i.customerName, i.buketType, i.budget, i.quantity, i.deliveryType, draftStatusLabels[i.status] ?? i.status]),
+      ...monthItems.map((i) => [i.id.slice(0, 8).toUpperCase(), formatScheduledDateTime(i.scheduledDate), i.scheduledTime, i.customerName, i.buketType, i.budget, i.quantity, i.deliveryType, draftStatusLabels[i.status] ?? i.status]),
     ])
   }
 
@@ -288,7 +288,7 @@ export function DraftRecapPage() {
                 {[...monthItems].filter((i) => recapStatusFilter === 'Semua' || i.status === recapStatusFilter).sort((a, b) => `${b.scheduledDate}${b.scheduledTime}`.localeCompare(`${a.scheduledDate}${a.scheduledTime}`)).map((item) => (
                   <tr key={item.id}>
                     <td data-label="Referensi">{item.id.slice(0, 8).toUpperCase()}</td>
-                    <td data-label="Jadwal">{item.scheduledDate} {item.scheduledTime}</td>
+                     <td data-label="Jadwal">{formatScheduledDateTime(item.scheduledDate, item.scheduledTime)}</td>
                     <td data-label="Pelanggan">{item.customerName}</td>
                     <td data-label="Jenis Buket">{item.buketType}</td>
                     <td data-label="Budget">{formatRupiah(item.budget)}</td>

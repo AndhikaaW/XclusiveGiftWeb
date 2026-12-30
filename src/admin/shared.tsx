@@ -32,15 +32,20 @@ export function parseNumberInput(value: string): string {
 /** Parse nilai tanggal Firestore (Timestamp, string ISO, atau number) menjadi Date. */
 export function parseDateValue(value: unknown): Date | null {
   if (value == null) return null
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value
   if (typeof value === 'number') return new Date(value)
   if (typeof value === 'string') {
     const parsed = new Date(value)
     return Number.isNaN(parsed.getTime()) ? null : parsed
   }
   if (typeof value === 'object') {
-    const candidate = value as { toDate?: () => Date; seconds?: number }
-    if (typeof candidate.toDate === 'function') return candidate.toDate()
-    if (typeof candidate.seconds === 'number') return new Date(candidate.seconds * 1000)
+    const candidate = value as { toDate?: () => Date; seconds?: number; _seconds?: number }
+    if (typeof candidate.toDate === 'function') {
+      const date = candidate.toDate()
+      return Number.isNaN(date.getTime()) ? null : date
+    }
+    const seconds = candidate.seconds ?? candidate._seconds
+    if (typeof seconds === 'number') return new Date(seconds * 1000)
   }
   return null
 }
@@ -48,7 +53,19 @@ export function parseDateValue(value: unknown): Date | null {
 export function formatDateValue(value: unknown): string {
   const date = parseDateValue(value)
   if (!date) return '-'
-  return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+  return `${String(date.getDate()).padStart(2, '0')}-${String(date.getMonth() + 1).padStart(2, '0')}-${date.getFullYear()}`
+}
+
+export function formatDateTimeValue(value: unknown): string {
+  const date = parseDateValue(value)
+  if (!date) return '-'
+  return `${formatDateValue(date)} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
+}
+
+export function formatScheduledDateTime(dateValue: string, timeValue = ''): string {
+  const [year, month, day] = dateValue.split('-')
+  if (!year || !month || !day) return '-'
+  return `${day}-${month}-${year}${timeValue ? ` ${timeValue}` : ''}`
 }
 
 /** Audit log best-effort: kegagalan pencatatan tidak menggagalkan aksi utama. */

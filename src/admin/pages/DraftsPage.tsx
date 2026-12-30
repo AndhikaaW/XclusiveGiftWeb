@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { User } from 'firebase/auth'
 import { addDoc, collection, deleteDoc, doc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, startAfter, type QueryConstraint, type QueryDocumentSnapshot, updateDoc, where } from 'firebase/firestore'
 import { db } from '../../firebase'
-import { IconActionButton, ShadcnAdminPage, fileToResizedBase64, formatDateValue, formatRupiah, formatNumberInput, parseNumberInput, imageSrc, logAudit } from '../shared'
+import { IconActionButton, ShadcnAdminPage, fileToResizedBase64, formatDateTimeValue, formatScheduledDateTime, formatRupiah, formatNumberInput, parseNumberInput, imageSrc, logAudit } from '../shared'
 import { CheckCircle2, Eye, Pencil, ReceiptText, Send, Trash2, X } from 'lucide-react'
 import { applyReservationDelta } from '../inventoryOps'
 import { Button } from '@/components/ui/button'
@@ -433,7 +433,7 @@ export default function DraftsPage({ user }: { user?: User }) {
                       <td data-label="Jenis Buket">{item.buketType}</td>
                       <td data-label="Budget">{formatRupiah(item.budget)}</td>
                       <td data-label="Jumlah">{item.quantity}x</td>
-                      <td data-label="Jadwal">{item.scheduledDate} {item.scheduledTime}</td>
+                      <td data-label="Jadwal">{formatScheduledDateTime(item.scheduledDate, item.scheduledTime)}</td>
                       <td data-label="Pengiriman">{item.deliveryType}</td>
                       <td data-label="Aksi"><div className="admin-table-actions">
                         <IconActionButton label="Detail" onClick={() => setDetail(item)}><Eye size={16} /></IconActionButton>
@@ -523,10 +523,10 @@ export default function DraftsPage({ user }: { user?: User }) {
                 <div><dt>Budget</dt><dd>{formatRupiah(detail.budget)}</dd></div>
                 <div><dt>Jumlah</dt><dd>{detail.quantity}</dd></div>
                 <div><dt>Warna wrap</dt><dd>{detail.warnaWrap || '-'}</dd></div>
-                <div><dt>Pengiriman</dt><dd>{detail.deliveryType} · {detail.scheduledDate} {detail.scheduledTime}</dd></div>
+                 <div><dt>Pengiriman</dt><dd>{detail.deliveryType} · {formatScheduledDateTime(detail.scheduledDate, detail.scheduledTime)}</dd></div>
                 <div><dt>Catatan</dt><dd>{detail.specialNote || '-'}</dd></div>
                 <div><dt>Status</dt><dd>{statusLabels[detail.status]}</dd></div>
-                <div><dt>Dibuat</dt><dd>{formatDateValue(detail.createdAt)}</dd></div>
+                 <div><dt>Dibuat</dt><dd>{formatDateTimeValue(detail.createdAt)}</dd></div>
                 {detail.rejectionReason && <div><dt>Alasan ditolak</dt><dd>{detail.rejectionReason}</dd></div>}
                 {linkedOrderIds.has(detail.id) && <div><dt>Transaksi terkait</dt><dd>Sudah dibuat</dd></div>}
               </dl>

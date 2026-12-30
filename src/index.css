@@ -283,6 +283,7 @@ a, button { cursor: pointer; }
 /* Tabel data CMS: tabel penuh di desktop, daftar kartu berlabel di mobile */
 .admin-data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .admin-data-table th, .admin-data-table td { padding: 11px 12px; border-bottom: 1px solid #e6f5f4; text-align: left; vertical-align: middle; color: #173f3f; }
+.admin-data-table td[data-label="Tanggal"], .admin-data-table td[data-label="Jadwal"], .admin-data-table td[data-label="Waktu"] { white-space: nowrap; }
 .admin-data-table th { color: #537474; font-weight: 700; white-space: nowrap; background: #f4fbfa; }
 .admin-data-table tbody tr:hover { background: #f8fcfb; }
 .admin-icon-btn { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px solid #c2e6e4; border-radius: 10px; background: #fff; color: #1d6464; text-decoration: none; flex: 0 0 auto; }
